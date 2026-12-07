@@ -1,0 +1,44 @@
+name: "\u2705 LibCompression Test Checklist (PC)"
+description: Run through LibCompression's PC test checklist and report results
+title: '[TEST][PC] '
+labels:
+- testing
+assignees:
+- MPHONlC
+body:
+- type: markdown
+  attributes:
+    value: Thanks for testing **LibCompression** on PC! Check off everything you actually tested and confirmed working. Anything broken or partly working, describe it in the notes field at the end instead of checking it off.
+- type: input
+  id: version
+  attributes:
+    label: Add-on version
+    placeholder: e.g. 2026.09.29.21.48
+  validations:
+    required: true
+- type: dropdown
+  id: platform
+  attributes:
+    label: Platform
+    options:
+    - PC (NA)
+    - PC (EU)
+    - PC (PTS)
+  validations:
+    required: true
+- type: checkboxes
+  id: pc_tests
+  attributes:
+    label: PC tests confirmed working
+    options:
+    - label: 'Load: Log in with LibCompression and APH-CodeRunner on.'
+    - label: 'Pack: In APH-CodeRunner tick Compression under the file list, then /reloadui. Open the editor and close it again.'
+    - label: 'Method: With Compression ticked, pick LZW in the box next to it, then pick LZSS.'
+    - label: 'Reload: Type /reloadui and open the editor again.'
+    - label: 'Without it: Turn LibCompression off in Settings > Add-Ons, type /reloadui and open APH-CodeRunner. Then turn it back on and /reloadui.'
+- type: textarea
+  id: notes
+  attributes:
+    label: Anything broken, partly working, or not tested
+    description: 'One line per issue: which test, what happened instead of Expected.'
+    placeholder: 'e.g. PC-L-04 Bug report: popup opened but API version line was blank'
