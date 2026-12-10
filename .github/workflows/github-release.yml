@@ -84,10 +84,10 @@ jobs:
         with:
           addon_name: 'LibCompression'
 
-      - name: Build addon zip (excludes anything in .build-ignore)
+      - name: Build addon zip (manifest files, BuildHash.lua, CHANGELOG.md, LICENSE.md)
         run: |
           mkdir -p /tmp/build/LibCompression
-          rsync -a --exclude-from=.build-ignore --exclude='.*' --exclude='__*' ./ /tmp/build/LibCompression/
+          python3 .github/scripts/build_zip.py ./ /tmp/build/LibCompression
           cd /tmp/build && zip -r LibCompression-${{ steps.version.outputs.display_version }}.zip LibCompression
           echo "zip_file=/tmp/build/LibCompression-${{ steps.version.outputs.display_version }}.zip" >> "$GITHUB_ENV"
 
